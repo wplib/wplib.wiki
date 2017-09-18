@@ -35,7 +35,7 @@ The following is uses `esc_url()` where it should not. Doing so disallows being 
 
 ## Using Defining Class to Call "Global" Static Methods
 
-Code Smell|Use Instead|Because
----|-----------|-------
-`WPLib_Stories::latest_stories()`|`MyApp::latest_stories()`<br>or<br>`WPLib::latest_stories()`|Calling _"global"_ method using their defining classimplies to the maintenance programmer that they should learn all the different classes in an application and their corresponding methods, which would be overwhelming. WPLib was designed to minimize this learning requirement an allow _"global"_ methods to be called using the App _"namespace"_ or the `WPLib` _"namespace"_.
+Code Smell<br>Use Instead|Because
+---|------------------
+**Code Smell:**<ul><li>`WPLib_Stories::latest_stories()`</li></ul>**Use Instead:**<ul><li>`MyApp::latest_stories()`, or</li><li>`WPLib::latest_stories()`</li></ul>|Calling _"global"_ methods using their defining class implies to the maintenance programmer that they should learn all the different classes in an application and their corresponding methods, which would be overwhelming. WPLib was designed to minimize this learning requirement an allow _"global"_ methods to be called using the App _"namespace"_ or the `WPLib` _"namespace"_.
 
