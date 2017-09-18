@@ -5,7 +5,9 @@ A key aspect of WPLib is a set of coding conventions designed to make coding mor
 `WPLib_Person::POST_TYPE` has two segments. `WPLib_Person::HEADSHOT_CROP_META_KEY` has four. This 2nd example indications that headshots are probably distinct from people and they should be handled separately.  This example also indicates that crops are distinct from headshot and they _also_ should be handled separately. 
 
 ## Using a suffix that is not well-known
-Example TBD
+An example would be `WPLib::get_trending_story_arrays()`; what is an `arrays()`?  How can we be clear by looking at code what that would mean?
+
+> Need to add list of well-know suffixes.
 
 ## Using a well-known suffix in a non-standard manner
 Example TBD
