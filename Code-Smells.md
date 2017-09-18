@@ -39,3 +39,6 @@ Code Smell / Use Instead|Because
 ---|------------------
 **Code Smell:**<ul><li>`WPLib_Stories::latest_stories()`</li></ul>**Use Instead:**<ul><li>`MyApp::latest_stories()`, or</li><li>`WPLib::latest_stories()`</li></ul>|Calling _"global"_ methods using their defining class implies to the maintenance programmer that they should learn all the different classes in an application and their corresponding methods, which would be overwhelming. WPLib was designed to minimize this learning requirement an allow _"global"_ methods to be called using the App _"namespace"_ or the `WPLib` _"namespace"_.
 
+## Methods that Do Too Much
+
+Example to come: A list of posts that is not broken out to into separate methods for `_query_args()`, `_query()` and `_list()`.
