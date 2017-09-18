@@ -55,4 +55,4 @@ Example to come.
 
 Example to come.
 
-Except with returning an empty array is no value is a valid result. 
+Except with returning an empty array is no value is a valid result, or an instance of a declared class _(not `stdClass`)_ that is expected to not fail when dereferenced for property access or method invocation. 
