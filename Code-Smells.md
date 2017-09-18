@@ -17,7 +17,7 @@ It is important to be clear and explicit so use enough to be clear, but using mo
 
 Use this<br>Instead of this|Because
 ---|-----------
-`WPLib_Stories::get_latest_syndication_story_query_args()`<br>`WPLib_Stories::get_latest_from_syndication_story_query_args()`|`_from` adds no value
+`WPLib_Stories::latest_syndication_story_query_args()`<br>`WPLib_Stories::latest_from_syndication_story_query_args()`|`_from` adds no value
 `$story->audio_url()`<br>`$story->primary_audio_url()`|`primary` is assumed. Using `primary` also means someone will need to learn `primary_audio_url()` vs. being able to just guess `audio_url()`.  
 
 ## Escaping/Sanitizing in Model methods instead of View Methods
