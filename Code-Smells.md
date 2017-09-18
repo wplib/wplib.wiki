@@ -51,7 +51,7 @@ Example to come.
 
 Example to come.
 
-## Not Returning Null when _"No Value"_ is the result
+## Not Returning Null for Scalar _"No Value"_
 
 Example to come.
 
