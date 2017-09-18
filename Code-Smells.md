@@ -50,3 +50,9 @@ Example to come.
 ## Trinary Expressions with Default Value First
 
 Example to come.
+
+## Not Returning Null when _"No Value"_ is the result
+
+Example to come.
+
+Except with returning an empty array is no value is a valid result. 
