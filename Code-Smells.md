@@ -1,0 +1,15 @@
+A key aspect of WPLib is a set of coding conventions designed to make coding more repeatable and to reduce the chance of implemented a less-than-ideal architecture.  Thus the following is a list of the code smells we have documented:
+
+## Class constants with more than two segments
+
+`WPLib_Person::POST_TYPE` has two segments. `WPLib_Person::HEADSHOT_CROP_META_KEY` has four. This 2nd example indications that headshots are probably distinct from people and they should be handled separately.  This example also indicates that crops are distinct from headshot and they _also_ should be handled separately. 
+
+## Using a suffix that is not well-known
+Example TBD
+
+## Using a well-known suffix in a non-standard manner
+Example TBD
+
+## Enough words to be clear, but no more words than necessary
+
+`WPLib_Stories::get_latest_from_syndication_story_query_args()` has too many works.  Use `WPLib_Stories::get_latest_syndication_story_query_args()` instead.
