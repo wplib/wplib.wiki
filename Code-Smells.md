@@ -18,7 +18,7 @@ It is important to be clear and explicit so use enough to be clear, but using mo
 Code Smell / Use Instead|Because
 ---|-----------
 **Code Smell:**<ul><li>`WPLib::latest_from_syndication_stories()`</li></ul>**Use Instead:**<ul><li>`WPLib::latest_syndication_stories()`</li></ul>`|`_from` adds no value
-**Code Smell:**<ul><li>`$story->primary_audio_url()`</li></ul>**Use Instead:**<ul><li>`$story->audio_url()`</li></ul>|`primary` is assumed. Using `primary` also means someone will need to learn `primary_audio_url()` vs. being able to just guess `audio_url()`.  
+**Code Smell:**<ul><li>`$story->primary_audio_url()`</li></ul>**Use Instead:**<ul><li>`$story->audio_url()`</li></ul>|`primary` is assumed. Using it also means someone will need to learn `primary_audio_url()` vs. being able to just guess `audio_url()`.  
 
 ## Escaping/Sanitizing in Model methods instead of View Methods
 
