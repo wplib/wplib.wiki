@@ -15,3 +15,17 @@ Example TBD
 ## Enough words to be clear, but no more words than necessary
 
 `WPLib_Stories::get_latest_from_syndication_story_query_args()` has too many works.  Use `WPLib_Stories::get_latest_syndication_story_query_args()` instead.
+
+## Escaping/Sanitizing in Model methods instead of View Methods
+
+The following is uses `esc_url()` where it should not. Doing so disallows being about to access the raw value.
+
+```function primary_audio_url(){
+	$url = null;
+	if( $this->has_post() ){
+		$url = get_post_meta( $this->ID(), 'wplib_audio_url', true);
+		$url = esc_url( $url );
+	}
+	return $url;
+}```
+
