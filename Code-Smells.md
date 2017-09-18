@@ -1,24 +1,24 @@
 A key aspect of WPLib is a set of coding conventions designed to make coding more repeatable and to reduce the chance of implemented a less-than-ideal architecture.  Thus the following is a list of the code smells we have documented:
 
-## Class constants with more than two segments
+## Class Constants with More than Two (2) Segments
 
 `WPLib_Person::POST_TYPE` has two segments. `WPLib_Person::HEADSHOT_CROP_META_KEY` has four. This 2nd example indications that headshots are probably distinct from people and they should be handled separately.  This example also indicates that crops are distinct from headshot and they _also_ should be handled separately. 
 
-## Using a suffix that is not well-known
+## Using a Suffix that is Not Well-Known
 An example would be `WPLib::get_trending_story_arrays()`; what is an `arrays()`?  How can we be clear by looking at code what that would mean?
 
-> Need to add list of well-know suffixes.
+> Need list of well-known suffixes.
 
-## Using a well-known suffix in a non-standard manner
+## Using a Well-Known Suffix in a Non-standard Manner
 Example TBD
 
-## Use the right number of words for identifiers
+## Use the Right Number of Words for Identifiers
 It is important to be clear and explicit so use enough to be clear, but using more words in identifiers just adds to complexity. For example:
 
-Code Smell<br>Use Instead|Because
+Code Smell / Use Instead|Because
 ---|-----------
-`WPLib::latest_from_syndication_stories()`<br>`WPLib::latest_syndication_stories()`|`_from` adds no value
-`$story->primary_audio_url()`<br>`$story->audio_url()`|`primary` is assumed. Using `primary` also means someone will need to learn `primary_audio_url()` vs. being able to just guess `audio_url()`.  
+**Code Smell:**<ul><li>`WPLib::latest_from_syndication_stories()`</li></ul>**Use Instead:**<ul><li>`WPLib::latest_syndication_stories()`</li></ul>`|`_from` adds no value
+**Code Smell:**<ul><li>`$story->primary_audio_url()`</li></ul>**Use Instead:**<ul><li>`$story->audio_url()`</li></ul>|`primary` is assumed. Using `primary` also means someone will need to learn `primary_audio_url()` vs. being able to just guess `audio_url()`.  
 
 ## Escaping/Sanitizing in Model methods instead of View Methods
 
