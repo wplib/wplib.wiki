@@ -15,10 +15,10 @@ Example TBD
 ## Use the right number of words for identifiers
 It is important to be clear and explicit so use enough to be clear, but using more words in identifiers just adds to complexity. For example:
 
-Use this<br>Instead of this|Because
+Code Smell<br>Use Instead|Because
 ---|-----------
-`WPLib::latest_syndication_stories()`<br>`WPLib::latest_from_syndication_stories()`|`_from` adds no value
-`$story->audio_url()`<br>`$story->primary_audio_url()`|`primary` is assumed. Using `primary` also means someone will need to learn `primary_audio_url()` vs. being able to just guess `audio_url()`.  
+`WPLib::latest_from_syndication_stories()`<br>`WPLib::latest_syndication_stories()`|`_from` adds no value
+`$story->primary_audio_url()`<br>`$story->audio_url()`|`primary` is assumed. Using `primary` also means someone will need to learn `primary_audio_url()` vs. being able to just guess `audio_url()`.  
 
 ## Escaping/Sanitizing in Model methods instead of View Methods
 
@@ -32,4 +32,10 @@ The following is uses `esc_url()` where it should not. Doing so disallows being 
         }
         return $url;
     }
+
+## Using Defining Class to Call "Global" Static Methods
+
+Code Smell|Use Instead|Because
+---|-----------|-------
+`WPLib_Stories::latest_stories()`|`MyApp::latest_stories()`<br>or<br>`WPLib::latest_stories()`|Calling _"global"_ method using their defining classimplies to the maintenance programmer that they should learn all the different classes in an application and their corresponding methods, which would be overwhelming. WPLib was designed to minimize this learning requirement an allow _"global"_ methods to be called using the App _"namespace"_ or the `WPLib` _"namespace"_.
 
