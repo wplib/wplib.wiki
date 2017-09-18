@@ -20,7 +20,7 @@ Example TBD
 
 The following is uses `esc_url()` where it should not. Doing so disallows being about to access the raw value.
 
-    function primary_audio_url(){
+    function audio_url(){
         $url = null;
         if( $this->has_post() ){
             $url = get_post_meta( $this->ID(), 'wplib_audio_url', true);
