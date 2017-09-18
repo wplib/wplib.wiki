@@ -42,3 +42,7 @@ Code Smell / Use Instead|Because
 ## Methods that Do Too Much
 
 Example to come: A list of posts that is not broken out to into separate methods for `_query_args()`, `_query()` and `_list()`.
+
+## Methods that use Different Conventions the Established
+
+Example to come: 
