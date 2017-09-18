@@ -45,4 +45,8 @@ Example to come: A list of posts that is not broken out to into separate methods
 
 ## Methods that use Different Conventions than Established One
 
-Example to come: 
+Example to come.
+
+## Trinary Expressions with Default Value First
+
+Example to come.
