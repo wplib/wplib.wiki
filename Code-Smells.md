@@ -1,5 +1,17 @@
 A key aspect of WPLib is a set of coding conventions designed to make coding more repeatable and to reduce the chance of implemented a less-than-ideal architecture.  Thus the following is a list of the code smells we have documented:
 
+## Untraceable HTML or CSS in Theme Templates 
+
+**Code Smell:** 
+
+    $story->the_html();
+
+One of the most important principles when using WPLib is that all theme templates should be traceable by a front-end developer who does not know nor understand PHP well, and definitely not PHP class structures. Thus method calls should never generate HTML unless it is standard HTML, or unless its parameter is the name of a theme _"partial"_.  
+
+Obviously the following is a method call but it names the partial so the themer can track it down:
+
+    $story->the_template( 'story-card' );
+
 ## Class Constants with More than Two (2) Segments
 
 `WPLib_Person::POST_TYPE` has two segments. `WPLib_Person::HEADSHOT_CROP_META_KEY` has four. This 2nd example indications that headshots are probably distinct from people and they should be handled separately.  This example also indicates that crops are distinct from headshot and they _also_ should be handled separately. 
