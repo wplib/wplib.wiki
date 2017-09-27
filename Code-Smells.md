@@ -112,20 +112,16 @@ Except with returning an empty array is no value is a valid result, or an instan
 
 ## Using String Concatenation When Variable Embedding is Possible
 
-String concatenation is fiddly and harder to read. This smells:
+String concatenation is fiddly and harder to read and results in longer lines. This smells bad:
 
-    add_rewrite_rule(
-        '^('.$guide_feed_sources.')/feed/?',
-        'index.php?wplib_guide=$matches[1]&feed_source=$matches[1]&feed=feed',
-        'top'
+    add_rewrite_tag( '%feed_source%', 
+        '('. $guide_feed_sources .'|'. $show_feed_sources .'|'. $arbitrary_feed_sources . ')'
     );
 
-Use this instead:
+This smells much nicer:
 
-    add_rewrite_rule(
-        "^({$guide_feed_sources}/feed/?",
-        'index.php?wplib_guide=$matches[1]&feed_source=$matches[1]&feed=feed',
-        'top'
+    add_rewrite_tag( '%feed_source%', 
+        "({$guide_feed_sources}|{$show_feed_sources}|{$arbitrary_feed_sources})"
     );
 
 Obviously you cannot use with constants.  _(Damn PHP.)_
