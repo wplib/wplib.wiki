@@ -16,6 +16,20 @@ Obviously the following is a method call but it names the partial so the themer 
 
 `WPLib_Person::POST_TYPE` has two segments. `WPLib_Person::HEADSHOT_CROP_META_KEY` has four. This 2nd example indications that headshots are probably distinct from people and they should be handled separately.  This example also indicates that crops are distinct from headshot and they _also_ should be handled separately. 
 
+## Calling WordPress API Functions in Theme Template Files
+WPLib is designed to make WordPress development more robust, and it cannot help you if you fall back into using the WordPress API rather than moving calls to the WordPress API into Models and Views. So here is a code smell:
+
+
+    if ($story_id = $slide->story_id() ) {
+        echo get_post_permalink( $story_id );
+    }
+
+And here is the WPLib way _(where the logic is handled in the Model and/or View):_
+
+    $slide->the_story_permalink();
+
+Bottom line, if you calling WordPress API functions in theme template tiles, you are probably doing it wrong.
+
 ## Using a Suffix that is Not Well-Known
 An example would be `WPLib::get_trending_story_arrays()`; what is an `arrays()`?  How can we be clear by looking at code what that would mean?
 
