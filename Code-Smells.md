@@ -12,6 +12,34 @@ Obviously the following is a method call but it names the partial so the themer 
 
     $story->the_template( 'story-card' );
 
+## Multi-dimensional Arrays used for $args
+The `$args` array pattern for optional parameters is one of the most powerful for creating API interfaces that programmers are not likely going to want to refactor and thus are one of the powerful tools for creating robust and reliable architectures.  
+
+However, `$args` only really work well when then are maintained as one (1) dimensional arrays because doing so allows defaults to be merged in at any level of function calling stack.  The following is a code smell:
+
+    function default_card_args(){
+        return array(
+            'meta' => array(
+	        'thumbnail',
+		'category'
+            ),
+            'image_size' => 'wabe-horizontal-medium',
+            'image_link' => 'post',
+        );
+    }
+
+A less smelly version might look like this _(although this example, pulled from live code, has a `meta` property that is really had to understand, and thus is also a code smell):_
+
+    function default_card_args(){
+        return array(
+            'meta'       => 'thumbnail,category'
+            'image_size' => 'wabe-horizontal-medium',
+            'image_link' => 'post',
+        );
+    }
+
+
+
 ## Class Constants with More than Two (2) Segments
 
 `WPLib_Person::POST_TYPE` has two segments. `WPLib_Person::HEADSHOT_CROP_META_KEY` has four. This 2nd example indications that headshots are probably distinct from people and they should be handled separately.  This example also indicates that crops are distinct from headshot and they _also_ should be handled separately. 
