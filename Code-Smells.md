@@ -125,3 +125,7 @@ This smells much nicer:
     );
 
 Obviously you cannot use with constants.  _(Damn PHP.)_
+
+## Avoid Use-Case Specific Arguments in Generic Patterns
+
+
