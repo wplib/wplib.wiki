@@ -128,4 +128,13 @@ Obviously you cannot use with constants.  _(Damn PHP.)_
 
 ## Avoid Use-Case Specific Arguments in Generic Patterns
 
+There are many standard code patterns in WPLib but they only benefit you if you use them correctly.  Consider `get_show_list_query_args()` as in the Git changeset below.  `query_args()` is a standard pattern to be used by Lists or Queries. _(As an aside, this function's name indicates a List but there is no reason for it to include `_list` in the method name because the same `$args` could be used for a Query. Thus `get_show_query_args()` is a better name.)_
+
+`get_show_query_args($args)` should accept an `$args` array.  If you need a more specialized function, like maybe `get_genre_show_query_args($genre_slug,$args)` then it makes sense to first have a *required* first parameter, but one that is not likely to ever need to change given the name and purpose of the function.
+
+But `$local_or_syndicated` can easily change with business requirements, as you can see it needed to in the change set.  And including `$show_genre_slug` as the second parameter but not as part of the name of the function it is also likely to need to change.
+
+![Avoid Use-Case Specific Arguments in Generic Patterns](https://raw.githubusercontent.com/wiki/wplib/wplib/images/avoid-non-generic-arguments-in-standard-patterns.png)
+
+_Bottom line:_ **Design your function signatures so they rarely if ever will need to change.**
 
